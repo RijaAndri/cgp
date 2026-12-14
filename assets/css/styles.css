@@ -3,44 +3,30 @@
    ========================================================================== */
 
 @font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-latin-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-latin-italic-var.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Manrope";
-  src: url("../fonts/manrope-latin-var.woff2") format("woff2");
-  font-weight: 200 800;
+  font-family: "Schibsted Grotesk";
+  src: url("../fonts/schibsted-grotesk-latin-var.woff2") format("woff2");
+  font-weight: 400 900;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  --paper: #FFFDF9;
-  --sand: #F5F0E6;
-  --ink: #14261F;
+  --forest-deep: #0F2A23;
   --forest: #1F4136;
-  --brass: #A98348;
-  --brass-ink: #8A6A35;
-  --muted: #5E6A65;
+  --sand: #EDE6D6;
+  --sand-soft: rgba(237, 230, 214, 0.72);
+  --paper: #F4EFE4;
+  --ink: #12261F;
+  --ink-soft: #4F5E58;
+  --brass: #C9A15E;
+  --loss: #8FA39A;
 
-  --line: rgba(20, 38, 31, 0.14);
-  --line-on-forest: rgba(245, 240, 230, 0.22);
-  --sand-on-forest: #E9E2D3;
+  --line: rgba(18, 38, 31, 0.14);
+  --line-on-forest: rgba(237, 230, 214, 0.16);
 
-  --serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-xl: 28px;
+  --radius-l: 20px;
 
   --measure: 34rem;
   --gutter: clamp(20px, 4vw, 40px);
@@ -64,7 +50,7 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--sans);
+  font-family: var(--font);
   font-size: 1.0625rem;
   line-height: 1.65;
   font-weight: 400;
@@ -76,7 +62,7 @@ body {
 
 h1, h2, h3, h4 {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--font);
   font-weight: 350;
   font-variation-settings: "opsz" 96;
   line-height: 1.12;
@@ -113,7 +99,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brass-ink);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -175,10 +161,10 @@ button {
 /* --- Type ---------------------------------------------------------------- */
 
 .eyebrow {
-  font-family: var(--sans);
+  font-family: var(--font);
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--brass-ink);
+  color: var(--ink);
   margin-bottom: 1.25rem;
 }
 
@@ -187,7 +173,7 @@ button {
 }
 
 .display {
-  font-family: var(--serif);
+  font-family: var(--font);
   font-weight: 300;
   font-variation-settings: "opsz" 144;
   font-size: clamp(3rem, 8.4vw, 6.75rem);
@@ -218,7 +204,7 @@ button {
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .rule {
@@ -254,17 +240,17 @@ button {
 }
 
 .figure-value {
-  font-family: var(--serif);
+  font-family: var(--font);
   font-weight: 300;
   font-variation-settings: "opsz" 144;
   font-variant-numeric: tabular-nums lining-nums;
-  color: var(--brass-ink);
+  color: var(--ink);
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
 .placeholder {
-  text-decoration: underline dotted var(--brass-ink);
+  text-decoration: underline dotted var(--ink);
   text-underline-offset: 0.25em;
   color: var(--ink);
 }
@@ -390,7 +376,7 @@ table {
 
 .site-footer {
   background: var(--forest);
-  color: var(--sand-on-forest);
+  color: var(--sand);
   padding-block: clamp(56px, 8vw, 96px) 2rem;
   font-size: 0.9375rem;
 }
@@ -419,7 +405,7 @@ table {
 }
 
 .footer-heading {
-  font-family: var(--sans);
+  font-family: var(--font);
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--brass);
@@ -434,7 +420,7 @@ table {
   padding-block: 2rem;
   font-size: 0.8125rem;
   line-height: 1.7;
-  color: var(--sand-on-forest);
+  color: var(--sand);
   max-width: 52rem;
 }
 
@@ -463,6 +449,10 @@ table {
 
 .hero {
   padding-block: clamp(48px, 8vw, 112px) var(--section-space);
+  background:
+    radial-gradient(60rem 40rem at 78% 30%, rgba(201, 161, 94, 0.10), transparent 60%),
+    var(--forest-deep);
+  color: var(--sand);
 }
 
 .hero-grid {
@@ -535,7 +525,7 @@ table {
 }
 
 .repere-unit {
-  font-family: var(--serif);
+  font-family: var(--font);
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   font-weight: 300;
   color: var(--ink);
@@ -549,7 +539,7 @@ table {
 
 .repere-meta {
   font-size: 0.875rem;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .repere-text {
@@ -561,7 +551,7 @@ table {
   margin-top: auto;
   padding-top: 1.5rem;
   font-size: 0.875rem;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .repere-source a {
@@ -599,7 +589,7 @@ table {
 }
 
 .notion dt {
-  font-family: var(--serif);
+  font-family: var(--font);
   font-size: 1.5rem;
   font-weight: 400;
   padding-top: 1rem;
@@ -619,16 +609,16 @@ table {
 }
 
 .callout p {
-  font-family: var(--serif);
+  font-family: var(--font);
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   font-weight: 300;
   line-height: 1.45;
 }
 
 .callout .callout-source {
-  font-family: var(--sans);
+  font-family: var(--font);
   font-size: 0.875rem;
-  color: var(--muted);
+  color: var(--ink-soft);
   margin-top: 0.75rem;
 }
 
@@ -663,10 +653,10 @@ table {
 }
 
 .step-number {
-  font-family: var(--serif);
+  font-family: var(--font);
   font-size: 1.75rem;
   font-weight: 300;
-  color: var(--brass-ink);
+  color: var(--ink);
   font-variant-numeric: tabular-nums lining-nums;
   line-height: 1.1;
 }
@@ -727,7 +717,7 @@ table {
 /* --- Écran 5 : exemples animés ------------------------------------------ */
 
 .exemples .lead {
-  color: var(--sand-on-forest);
+  color: var(--sand);
 }
 
 .sequences {
@@ -793,7 +783,7 @@ table {
   display: grid;
   margin-top: 1.25rem;
   min-height: 3.4em;
-  font-family: var(--serif);
+  font-family: var(--font);
   font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
   font-weight: 300;
   color: var(--paper);
@@ -811,11 +801,11 @@ table {
   width: 100%;
   margin-top: 1.5rem;
   overflow: visible;
-  font-family: var(--sans);
+  font-family: var(--font);
 }
 
 .seq-chart text {
-  fill: var(--sand-on-forest);
+  fill: var(--sand);
   font-size: 12px;
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -867,7 +857,7 @@ table {
 }
 
 .seq-bar--nominal {
-  fill: var(--sand-on-forest);
+  fill: var(--sand);
 }
 
 .seq-bar--real {
@@ -884,7 +874,7 @@ table {
 .seq-desc {
   margin-top: 0.75rem;
   font-size: 0.9375rem;
-  color: var(--sand-on-forest);
+  color: var(--sand);
   max-width: var(--measure);
 }
 
@@ -897,7 +887,7 @@ table {
   width: 100%;
   min-width: 30rem;
   font-size: 0.9375rem;
-  color: var(--sand-on-forest);
+  color: var(--sand);
 }
 
 .seq-table th,
@@ -1038,7 +1028,7 @@ table {
 }
 
 .legal-updated {
-  color: var(--muted);
+  color: var(--ink-soft);
   font-size: 0.875rem;
   margin-bottom: 3rem;
 }
@@ -1053,7 +1043,7 @@ table {
 }
 
 .legal-inner h3 {
-  font-family: var(--sans);
+  font-family: var(--font);
   font-size: 1rem;
   font-weight: 600;
   margin-top: 1.5rem;

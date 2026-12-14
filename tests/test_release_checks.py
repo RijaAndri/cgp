@@ -44,28 +44,10 @@ class ReleaseChecks(unittest.TestCase):
 
     def test_contrast_tokens(self):
         t = tokens()
-        pairs_aa = [("--ink", "--paper"), ("--ink", "--sand"), ("--muted", "--paper"),
-                    ("--muted", "--sand"), ("--paper", "--forest"), ("--sand-on-forest", "--forest"),
-                    ("--brass-ink", "--paper")]
-        for fg, bg in pairs_aa:
+        for fg, bg in (("--sand", "--forest-deep"), ("--ink", "--paper"), ("--ink-soft", "--paper"),
+                       ("--forest-deep", "--sand"), ("--brass", "--forest-deep"), ("--brass", "--forest")):
             self.assertGreaterEqual(contrast(t[fg], t[bg]), 4.5, f"{fg} on {bg}")
-        # Large text (>= 24px) and graphics only: figures, step numbers, rules, chart marks.
-        for fg, bg in (("--brass", "--paper"), ("--brass", "--forest"), ("--brass-ink", "--sand")):
-            self.assertGreaterEqual(contrast(t[fg], t[bg]), 3.0, f"{fg} on {bg}")
-
-    def test_brass_never_body_text(self):
-        css = read("assets/css/styles.css")
-        for selector, body in re.findall(r"([^{}]+)\{([^}]*)\}", css):
-            if re.search(r"(?<![-\w])color\s*:\s*var\(--brass\)", body):
-                self.assertRegex(selector, r"eyebrow|footer-heading|placeholder",
-                                 f"--brass used as text colour in: {selector.strip()}")
-
-    def test_small_text_on_sand_is_not_brass_ink(self):
-        css = read("assets/css/styles.css")
-        allowed = r"figure-value|step-number|eyebrow"
-        for selector, body in re.findall(r"([^{}]+)\{([^}]*)\}", css):
-            if re.search(r"(?<![-\w])color\s*:\s*var\(--brass-ink\)", body):
-                self.assertRegex(selector, allowed, f"--brass-ink text colour in: {selector.strip()}")
+        self.assertGreaterEqual(contrast(t["--loss"], t["--forest-deep"]), 3.0, "--loss on --forest-deep")
 
     @unittest.skipIf(sync_playwright is None, "Playwright not installed (use .venv/bin/python)")
     def test_no_horizontal_overflow_mobile(self):

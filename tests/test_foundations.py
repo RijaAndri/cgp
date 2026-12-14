@@ -4,10 +4,11 @@ from html.parser import HTMLParser
 
 from tests.site import PAGES, ROOT, read
 
-FONTS = ["fraunces-latin-var.woff2", "fraunces-latin-italic-var.woff2", "manrope-latin-var.woff2"]
+FONTS = ["schibsted-grotesk-latin-var.woff2"]
 PALETTE = {
-    "--paper": "#FFFDF9", "--sand": "#F5F0E6", "--ink": "#14261F", "--forest": "#1F4136",
-    "--brass": "#A98348", "--brass-ink": "#8A6A35", "--muted": "#5E6A65",
+    "--forest-deep": "#0F2A23", "--forest": "#1F4136", "--sand": "#EDE6D6",
+    "--sand-soft": "rgba(237, 230, 214, 0.72)", "--paper": "#F4EFE4", "--ink": "#12261F",
+    "--ink-soft": "#4F5E58", "--brass": "#C9A15E", "--loss": "#8FA39A",
 }
 
 
@@ -56,21 +57,26 @@ class FoundationTests(unittest.TestCase):
 
     def test_font_face_declared(self):
         faces = re.findall(r"@font-face\s*{[^}]*}", self.css)
-        for family in ("Fraunces", "Manrope"):
-            self.assertTrue(
-                any(f'"{family}"' in f and "../fonts/" in f for f in faces), family)
+        self.assertTrue(any('"Schibsted Grotesk"' in f and "../fonts/" in f for f in faces))
+        self.assertNotIn("Fraunces", self.css)
+        self.assertNotIn("Manrope", self.css)
 
     def test_palette_tokens(self):
         for token, value in PALETTE.items():
             self.assertRegex(self.css, re.escape(token) + r"\s*:\s*" + re.escape(value) + r"\s*;", token)
 
-    def test_no_shadow_gradient(self):
+    def test_shapes(self):
         css = self.css
-        for banned in ("box-shadow", "linear-gradient", "radial-gradient"):
+        for banned in ("box-shadow", "linear-gradient"):
             self.assertNotIn(banned, css)
+        self.assertEqual(css.count("radial-gradient"), 1)
+        allowed = {"var(--radius-xl)", "var(--radius-l)", "50%"}
         for value in re.findall(r"border-radius\s*:\s*([^;]+);", css):
+            value = value.strip()
+            if value in allowed:
+                continue
             for px in re.findall(r"(\d+(?:\.\d+)?)px", value):
-                self.assertLessEqual(float(px), 4, value)
+                self.assertTrue(float(px) in (28, 20, 999) or float(px) <= 4, value)
             self.assertNotRegex(value, r"%|rem|em", value)
 
     def test_header_has_no_cta(self):
@@ -87,7 +93,7 @@ class FoundationTests(unittest.TestCase):
     def test_fonts_preloaded(self):
         for page in existing_pages():
             html = read(page)
-            for name in ("fraunces-latin-var.woff2", "manrope-latin-var.woff2"):
+            for name in ("schibsted-grotesk-latin-var.woff2",):
                 self.assertRegex(html, r'<link[^>]+rel="preload"[^>]+' + re.escape(name), f"{page}: {name}")
 
 
