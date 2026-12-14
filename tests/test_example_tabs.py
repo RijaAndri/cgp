@@ -100,6 +100,26 @@ class ExampleTabsTests(unittest.TestCase):
         self.assertEqual(page.evaluate(STATE, "b"), "done")
         self.assertEqual(page.evaluate(RUNNING), 0)
 
+    def test_tab_after_reduced_motion_mid_visit(self):
+        page = self.open()
+        page.evaluate("Sequences.play('a')")
+        page.emulate_media(reduced_motion="reduce")
+        self.tab(page, "b").click()
+        self.assertEqual(page.evaluate(STATE, "b"), "done")
+        self.assertEqual(page.evaluate(RUNNING), 0)
+
+    def test_focus_ring_visible_on_dark(self):
+        page = self.open()
+        for selector in ("#tab-a", ".hero .button-pill"):
+            page.focus("body")
+            page.locator(selector).focus()
+            page.keyboard.press("Shift+Tab")
+            page.keyboard.press("Tab")
+            outline = page.locator(selector).evaluate(
+                "e => [getComputedStyle(e).outlineStyle, getComputedStyle(e).outlineColor]")
+            self.assertEqual(outline[0], "solid", selector)
+            self.assertEqual(outline[1], "rgb(237, 230, 214)", selector)
+
     def test_tabs_narrow_no_overflow(self):
         page = self.open(width=320)
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 320)

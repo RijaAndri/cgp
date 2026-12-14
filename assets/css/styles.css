@@ -966,6 +966,11 @@ table {
   color: var(--sand);
 }
 
+.seq-tabs [role="tab"]:focus-visible,
+.button-pill:focus-visible {
+  outline-color: var(--sand);
+}
+
 .seq-tabs [role="tab"][aria-selected="true"] {
   background: var(--sand);
   border-color: var(--sand);

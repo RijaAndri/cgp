@@ -100,7 +100,7 @@
 
   function play(id) {
     const seq = sequences.get(id);
-    if (!seq || seq.state === 'playing') return;
+    if (!seq || seq.state === 'playing' || reducedMotion.matches) return;
     finishOthers(seq);
     if (seq.state === 'paused') {
       seq.animations.forEach((animation) => animation.play());
@@ -119,7 +119,7 @@
 
   function replay(id) {
     const seq = sequences.get(id);
-    if (!seq) return;
+    if (!seq || reducedMotion.matches) return;
     finishOthers(seq);
     start(seq);
     setState(seq, 'playing');
