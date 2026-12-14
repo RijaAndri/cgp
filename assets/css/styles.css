@@ -264,9 +264,9 @@ button {
 }
 
 .placeholder {
-  text-decoration: underline dotted var(--brass);
+  text-decoration: underline dotted var(--brass-ink);
   text-underline-offset: 0.25em;
-  color: var(--brass-ink);
+  color: var(--ink);
 }
 
 table {
@@ -538,7 +538,7 @@ table {
   font-family: var(--serif);
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   font-weight: 300;
-  color: var(--brass-ink);
+  color: var(--ink);
   margin-top: 0.5rem;
 }
 
