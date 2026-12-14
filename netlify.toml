@@ -8,3 +8,16 @@ X-Content-Type-Options = "nosniff"
 Referrer-Policy = "strict-origin-when-cross-origin"
 X-Frame-Options = "DENY"
 Permissions-Policy = "geolocation=(), camera=(), microphone=()"
+
+# Internal folders are never served.
+[[redirects]]
+from = "/docs/*"
+to = "/404"
+status = 404
+force = true
+
+[[redirects]]
+from = "/tests/*"
+to = "/404"
+status = 404
+force = true
