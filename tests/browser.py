@@ -42,6 +42,7 @@ def screenshots(pages, out_dir, widths=(1440, 375)):
             for name in pages:
                 page.goto(f"{base}/{name}", wait_until="networkidle")
                 page.evaluate("document.querySelectorAll('[data-reveal]').forEach(e => e.classList.add('is-visible'))")
+                page.wait_for_timeout(700)
                 target = f"{out_dir}/{name.replace('.html', '')}-{width}.png"
                 page.screenshot(path=target, full_page=True)
                 paths.append(target)
