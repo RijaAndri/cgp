@@ -10,9 +10,8 @@
   <meta property="og:locale" content="fr_FR">
   <meta name="theme-color" content="#1F4136">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -21,25 +20,22 @@
 
   <header class="site-header" data-header>
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="HariUp Conseil & Patrimoine — accueil">
+      <a class="brand" href="index.html" aria-label="Rija ANDRIA — accueil">
         <img class="brand-logo" src="assets/img/logo-hariup.png" alt="HariUp Conseil &amp; Patrimoine" width="720" height="243">
       </a>
       <nav class="nav" id="primary-nav" data-nav aria-label="Navigation principale">
         <ul class="nav-list">
-          <li><a href="index.html#approche" class="nav-link">Approche</a></li>
-          <li><a href="index.html#a-propos" class="nav-link">À propos</a></li>
-          <li><a href="index.html#solutions" class="nav-link">Solutions</a></li>
-          <li><a href="index.html#methode" class="nav-link">Méthode</a></li>
-          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+          <li><a href="index.html#approche" class="nav-link" data-nav-link>Approche</a></li>
+          <li><a href="index.html#reperes" class="nav-link" data-nav-link>Repères</a></li>
+          <li><a href="index.html#methode" class="nav-link" data-nav-link>Méthode</a></li>
+          <li><a href="index.html#exemples" class="nav-link" data-nav-link>Exemples</a></li>
+          <li><a href="index.html#parcours" class="nav-link" data-nav-link>Parcours</a></li>
         </ul>
       </nav>
-      <div class="header-actions">
-        <a href="index.html#contact" class="btn btn-primary btn-sm">Prendre rendez-vous</a>
-        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">
-          <span class="menu-toggle-box"><span class="menu-toggle-bar"></span><span class="menu-toggle-bar"></span><span class="menu-toggle-bar"></span></span>
-          <span class="sr-only">Menu</span>
-        </button>
-      </div>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-toggle-box" aria-hidden="true"><span class="menu-toggle-bar"></span><span class="menu-toggle-bar"></span><span class="menu-toggle-bar"></span></span>
+        <span class="sr-only">Menu</span>
+      </button>
     </div>
   </header>
 
@@ -92,45 +88,37 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="HariUp Conseil & Patrimoine — accueil">
-          <img class="brand-logo" src="assets/img/logo-hariup-white.png" alt="HariUp Conseil &amp; Patrimoine" width="720" height="240">
-        </a>
-        <p class="footer-tagline">Consultant patrimonial. Construisons votre futur.</p>
-      </div>
-      <nav class="footer-nav" aria-label="Liens du site">
-        <h3 class="footer-heading">Navigation</h3>
-        <ul>
-          <li><a href="index.html#approche">Approche</a></li>
-          <li><a href="index.html#a-propos">À propos</a></li>
-          <li><a href="index.html#solutions">Solutions</a></li>
-          <li><a href="index.html#methode">Méthode</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="footer-contact">
-        <h3 class="footer-heading">Contact</h3>
-        <ul>
-          <li><a href="tel:+33640355035">06 40 35 50 35</a></li>
-          <li><a href="mailto:rijaandria.pro@gmail.com">rijaandria.pro@gmail.com</a></li>
-          <li><span>Sur rendez-vous</span></li>
-        </ul>
-      </div>
-    </div>
     <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Rija ANDRIA — accueil">
+            <img class="brand-logo" src="assets/img/logo-hariup-white.png" alt="HariUp Conseil &amp; Patrimoine" width="720" height="240">
+          </a>
+          <p>Rija ANDRIA</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Coordonnées</h2>
+          <ul>
+            <li><a href="tel:+33640355035">06 40 35 50 35</a></li>
+            <li><a href="mailto:rijaandria.pro@gmail.com">rijaandria.pro@gmail.com</a></li>
+            <li>Ablis (78)</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Informations</h2>
+          <ul class="footer-legal">
+            <li><a href="sources.html">Sources et méthode</a></li>
+            <li><a href="informations-professionnelles.html">Informations professionnelles</a></li>
+            <li><a href="confidentialite.html">Confidentialité</a></li>
+          </ul>
+        </div>
+      </div>
       <div class="footer-mentions">
-        <p>Rija ANDRIA — Consultant patrimonial · SIREN&nbsp;: RSAC Versailles N° 845 244 326</p>
-        <p>Siège social&nbsp;: 27 chemin de l’Orme Aigu, 78660 Ablis</p>
-        <p>Immatriculé à l’Orias en cours (<a href="https://www.orias.fr" target="_blank" rel="noopener">www.orias.fr</a>) en qualité de Mandataire d’intermédiaire en assurance</p>
-        <p>Assurance RCP auprès d’AON – Zurich Insurance PLC, 112 avenue de Wagram, 75017 Paris</p>
+        <p>Rija ANDRIA, entrepreneur individuel. SIREN 845 244 326, RSAC Versailles. 27 chemin de l’Orme Aigu, 78660 Ablis.</p>
+        <p>Mandataire d’intermédiaire en assurance, immatriculation à l’ORIAS <span class="placeholder">[numéro ORIAS]</span>. Assurance responsabilité civile professionnelle : AON – Zurich Insurance PLC.</p>
       </div>
       <div class="footer-bottom">
         <p>© <span data-year>2026</span> Rija ANDRIA</p>
-        <ul class="footer-legal">
-          <li><a href="mentions-legales.html">Mentions légales</a></li>
-          <li><a href="confidentialite.html">Politique de confidentialité</a></li>
-        </ul>
       </div>
     </div>
   </footer>
