@@ -4,6 +4,13 @@ from urllib.parse import urlsplit
 
 from tests.site import PAGES, ROOT, read, tags, text
 
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # pragma: no cover
+    sync_playwright = None
+
+DOC_PAGES = ["sources.html", "informations-professionnelles.html", "confidentialite.html", "404.html"]
+
 SOURCE_URLS = [
     "https://www.insee.fr/fr/statistiques/8330913",
     "https://www.banque-france.fr/index.php/system/files/2025-07/ER-2024_Rapport.pdf",
@@ -17,6 +24,26 @@ def ids(page):
 
 
 class DocumentaryPageTests(unittest.TestCase):
+    def test_doc_nav_matches_home_order(self):
+        for page in DOC_PAGES:
+            nav = re.search(r"<nav[^>]*data-nav.*?</nav>", read(page), re.S).group(0)
+            self.assertEqual(re.findall(r'href="/?index\.html#(\w+)"', nav),
+                             ["approche", "reperes", "exemples", "methode", "parcours"], page)
+
+    @unittest.skipIf(sync_playwright is None, "Playwright not installed (use .venv/bin/python)")
+    def test_documentary_header_is_dark(self):
+        from tests.browser import serve
+        with serve() as base, sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={"width": 1280, "height": 900})
+            for name in DOC_PAGES:
+                page.goto(f"{base}/{name}", wait_until="networkidle")
+                header = page.evaluate("getComputedStyle(document.querySelector('.site-header')).backgroundColor")
+                content = page.evaluate("getComputedStyle(document.querySelector('.legal')).backgroundColor")
+                self.assertEqual(header, "rgb(15, 42, 35)", name)
+                self.assertEqual(content, "rgb(244, 239, 228)", name)
+            browser.close()
+
     def test_sources_anchors(self):
         self.assertLessEqual({"s1", "s2", "s3", "methode"}, ids("sources.html"))
 

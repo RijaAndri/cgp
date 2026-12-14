@@ -1260,7 +1260,7 @@ table {
 /* --- Pages documentaires ------------------------------------------------- */
 
 .legal {
-  background: var(--sand);
+  background: var(--paper);
 }
 
 .legal-inner {
@@ -1268,9 +1268,9 @@ table {
 }
 
 .legal-inner h1 {
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 300;
-  font-variation-settings: "opsz" 144;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
   margin-bottom: 1rem;
 }
 
@@ -1282,7 +1282,7 @@ table {
 
 .legal-inner h2 {
   font-size: clamp(1.375rem, 2.6vw, 1.75rem);
-  font-weight: 400;
+  letter-spacing: -0.02em;
   margin-top: 3rem;
   margin-bottom: 1rem;
   padding-top: 1.25rem;
@@ -1290,9 +1290,9 @@ table {
 }
 
 .legal-inner h3 {
-  font-family: var(--font);
   font-size: 1rem;
   font-weight: 600;
+  letter-spacing: 0;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
 }
@@ -1318,17 +1318,21 @@ table {
 
 .legal-inner a {
   color: var(--ink);
-  text-decoration-color: var(--brass);
+  font-weight: 500;
   text-underline-offset: 0.25em;
   overflow-wrap: anywhere;
+}
+
+.legal-inner .lead {
+  margin-bottom: 1.5rem;
 }
 
 .legal-inner pre {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 0.875rem;
-  background: var(--paper);
-  border-left: 1px solid var(--brass);
-  padding: 1rem 1.25rem;
+  background: #FFFFFF;
+  border-radius: var(--radius-l);
+  padding: 1.25rem 1.5rem;
   overflow-x: auto;
 }
 
