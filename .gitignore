@@ -1,2 +1,10 @@
 .DS_Store
 *.log
+.claude/settings.local.json
+docs/
+.venv/
+__pycache__/
+.superpowers/
+.agents/
+.claude/
+skills-lock.json
