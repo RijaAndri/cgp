@@ -724,6 +724,214 @@ table {
   }
 }
 
+/* --- Écran 5 : exemples animés ------------------------------------------ */
+
+.exemples .lead {
+  color: var(--sand-on-forest);
+}
+
+.sequences {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(4rem, 8vw, 6rem);
+  margin-block: clamp(3rem, 6vw, 5rem);
+}
+
+.sequence {
+  min-width: 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line-on-forest);
+  max-width: 52rem;
+}
+
+.seq-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.seq-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 300;
+}
+
+.seq-controls {
+  display: none;
+  gap: 0.5rem;
+}
+
+.js .seq-controls {
+  display: flex;
+}
+
+.seq-button {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line-on-forest);
+  border-radius: 2px;
+  color: var(--paper);
+  transition: border-color 0.2s ease;
+}
+
+.seq-button:hover {
+  border-color: var(--sand);
+}
+
+.seq-button:focus-visible {
+  outline-color: var(--brass);
+}
+
+.seq-steps {
+  display: grid;
+  margin-top: 1.25rem;
+  min-height: 3.4em;
+  font-family: var(--serif);
+  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  font-weight: 300;
+  color: var(--paper);
+}
+
+.seq-step {
+  grid-area: 1 / 1;
+}
+
+.seq-step:not(.seq-step--final) {
+  opacity: 0;
+}
+
+.seq-chart {
+  width: 100%;
+  margin-top: 1.5rem;
+  overflow: visible;
+  font-family: var(--sans);
+}
+
+.seq-chart text {
+  fill: var(--sand-on-forest);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.seq-chart .seq-value {
+  fill: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.seq-chart .seq-row-label {
+  font-weight: 600;
+}
+
+.seq-track,
+.seq-row,
+.seq-axis,
+.seq-tick {
+  stroke: var(--line-on-forest);
+  stroke-width: 1;
+}
+
+.seq-progress {
+  fill: var(--brass);
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.seq-paid line {
+  stroke: var(--paper);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.seq-paid text {
+  fill: var(--paper);
+  font-weight: 600;
+}
+
+.seq-marker circle {
+  fill: var(--brass);
+  stroke: var(--forest);
+  stroke-width: 2;
+}
+
+.seq-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.seq-bar--nominal {
+  fill: var(--sand-on-forest);
+}
+
+.seq-bar--real {
+  fill: var(--brass);
+}
+
+.seq-note {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.seq-desc {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--sand-on-forest);
+  max-width: var(--measure);
+}
+
+.seq-table-wrap {
+  margin-top: 1.75rem;
+  overflow-x: auto;
+}
+
+.seq-table {
+  width: 100%;
+  min-width: 30rem;
+  font-size: 0.9375rem;
+  color: var(--sand-on-forest);
+}
+
+.seq-table th,
+.seq-table td {
+  text-align: right;
+  padding: 0.55rem 0 0.55rem 1rem;
+  border-bottom: 1px solid var(--line-on-forest);
+}
+
+.seq-table th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.seq-table thead th {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--sand);
+  vertical-align: bottom;
+}
+
+.seq-table tbody th {
+  font-weight: 600;
+  color: var(--paper);
+}
+
+@media (max-width: 640px) {
+  .seq-chart text,
+  .seq-chart .seq-value {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .seq-controls {
+    display: none;
+  }
+}
+
 /* --- Écran 6 : parcours -------------------------------------------------- */
 
 .parcours-grid {

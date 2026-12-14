@@ -189,6 +189,177 @@
       <div class="wrap">
         <h2 class="section-title">Le montant, le temps et l’hypothèse.</h2>
         <p class="lead">Des exemples pour comprendre l’effet du temps et des versements. Les chiffres sont fixés à l’avance&nbsp;: ils illustrent un calcul, pas un placement.</p>
+        <div class="sequences">
+        <figure class="sequence" data-sequence="a" data-duration="11" data-state="done" aria-labelledby="seq-a-title" aria-describedby="seq-a-desc">
+          <div class="seq-head">
+            <h3 class="seq-title" id="seq-a-title">50 € chaque mois pendant 10 ans</h3>
+            <div class="seq-controls">
+              <button type="button" class="seq-button" data-seq-pause aria-controls="seq-a-svg">Pause</button>
+              <button type="button" class="seq-button" data-seq-replay aria-controls="seq-a-svg">Rejouer</button>
+            </div>
+          </div>
+          <p class="seq-steps" aria-hidden="true">
+            <span class="seq-step" data-anim="fade" data-at="0,0.4" data-until="2">50 € chaque mois pendant 10 ans</span>
+            <span class="seq-step" data-anim="fade" data-at="2,2.4" data-until="5">120 versements, soit 6 000,00 € versés</span>
+            <span class="seq-step" data-anim="fade" data-at="5,5.4" data-until="8">Avec une hypothèse fictive de +2 % par an&nbsp;: 6 629,84 €</span>
+            <span class="seq-step seq-step--final" data-anim="fade" data-at="8,8.4">6 000,00 € versés et 629,84 € d’écart calculé à +2 %, de −562,67 € à +1 334,80 € selon l’hypothèse.</span>
+          </p>
+          <svg class="seq-chart" id="seq-a-svg" viewBox="0 0 640 284" role="img" aria-hidden="true" focusable="false">
+          <text class="seq-axis-label" x="92" y="22">0 mois</text>
+          <text class="seq-axis-label" x="572" y="22" text-anchor="end">120 mois</text>
+          <line class="seq-track" x1="92" y1="36" x2="572" y2="36"/>
+          <rect class="seq-progress" x="92" y="34.5" width="480" height="3" data-anim="grow" data-at="2,5"/>
+          <g class="seq-paid" data-anim="fade" data-at="4.4,5">
+            <line x1="230.5" y1="84" x2="230.5" y2="236"/>
+            <text x="230.5" y="74" text-anchor="middle">6 000,00 € versés</text>
+          </g>
+          <text class="seq-row-label" x="78" y="123" text-anchor="end">−2 %</text>
+          <line class="seq-row" x1="92" y1="118" x2="472" y2="118"/>
+          <g class="seq-marker" data-rate="-2" data-anim="fade" data-at="8,8.8">
+            <circle cx="152.6" cy="118" r="5.5"/>
+            <text class="seq-value" x="636" y="123" text-anchor="end">5 437,33 €</text>
+          </g>
+          <text class="seq-row-label" x="78" y="157" text-anchor="end">0 %</text>
+          <line class="seq-row" x1="92" y1="152" x2="472" y2="152"/>
+          <g class="seq-marker" data-rate="0" data-anim="fade" data-at="8,8.8">
+            <circle cx="230.5" cy="152" r="5.5"/>
+            <text class="seq-value" x="636" y="157" text-anchor="end">6 000,00 €</text>
+          </g>
+          <text class="seq-row-label" x="78" y="191" text-anchor="end">+2 %</text>
+          <line class="seq-row" x1="92" y1="186" x2="472" y2="186"/>
+          <g class="seq-marker" data-rate="2">
+            <circle cx="317.7" cy="186" r="5.5" data-anim="move" data-at="5,7.5" data-dx="-87.2"/>
+            <text class="seq-value" x="636" y="191" text-anchor="end" data-anim="fade" data-at="7.2,7.8">6 629,84 €</text>
+          </g>
+          <text class="seq-row-label" x="78" y="225" text-anchor="end">+4 %</text>
+          <line class="seq-row" x1="92" y1="220" x2="472" y2="220"/>
+          <g class="seq-marker" data-rate="4" data-anim="fade" data-at="8,8.8">
+            <circle cx="415.3" cy="220" r="5.5"/>
+            <text class="seq-value" x="636" y="225" text-anchor="end">7 334,80 €</text>
+          </g>
+          <line class="seq-axis" x1="92" y1="244" x2="472" y2="244"/>
+          <line class="seq-tick" x1="92.0" y1="244" x2="92.0" y2="250"/>
+          <text class="seq-tick-label" x="92.0" y="272" text-anchor="middle">5 000 €</text>
+          <line class="seq-tick" x1="230.5" y1="244" x2="230.5" y2="250"/>
+          <text class="seq-tick-label" x="230.5" y="272" text-anchor="middle">6 000 €</text>
+          <line class="seq-tick" x1="368.9" y1="244" x2="368.9" y2="250"/>
+          <text class="seq-tick-label" x="368.9" y="272" text-anchor="middle">7 000 €</text>
+          </svg>
+          <p class="seq-note">Avant frais et fiscalité, hypothèse fictive non garantie.</p>
+          <p class="seq-desc" id="seq-a-desc">50 € versés chaque mois pendant 10 ans, soit 120 versements et 6 000,00 € versés. Capital calculé au terme selon quatre hypothèses annuelles fictives, avant frais et fiscalité : 5 437,33 € à −2 %, 6 000,00 € à 0 %, 6 629,84 € à +2 %, 7 334,80 € à +4 %. En dix ans, les versements représentent 6 000 €. Le résultat calculé varie ensuite avec l’hypothèse retenue. Les frais, la fiscalité et les fluctuations peuvent modifier le résultat réel.</p>
+          <div class="seq-table-wrap">
+            <table class="seq-table">
+              <caption class="sr-only">50 € chaque mois pendant 10 ans : résultats selon l’hypothèse</caption>
+              <thead><tr><th scope="col">Hypothèse annuelle fictive</th><th scope="col">Total versé</th><th scope="col">Capital calculé au terme</th><th scope="col">Écart avec les versements</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">−2 %</th><td>6 000,00 €</td><td>5 437,33 €</td><td>−562,67 €</td></tr>
+              <tr><th scope="row">0 %</th><td>6 000,00 €</td><td>6 000,00 €</td><td>0,00 €</td></tr>
+              <tr><th scope="row">+2 %</th><td>6 000,00 €</td><td>6 629,84 €</td><td>+629,84 €</td></tr>
+              <tr><th scope="row">+4 %</th><td>6 000,00 €</td><td>7 334,80 €</td><td>+1 334,80 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+        <figure class="sequence" data-sequence="b" data-duration="11" data-state="done" aria-labelledby="seq-b-title" aria-describedby="seq-b-desc">
+          <div class="seq-head">
+            <h3 class="seq-title" id="seq-b-title">100 € chaque mois pendant 2 ans</h3>
+            <div class="seq-controls">
+              <button type="button" class="seq-button" data-seq-pause aria-controls="seq-b-svg">Pause</button>
+              <button type="button" class="seq-button" data-seq-replay aria-controls="seq-b-svg">Rejouer</button>
+            </div>
+          </div>
+          <p class="seq-steps" aria-hidden="true">
+            <span class="seq-step" data-anim="fade" data-at="0,0.4" data-until="2">100 € chaque mois pendant 2 ans</span>
+            <span class="seq-step" data-anim="fade" data-at="2,2.4" data-until="5">24 versements, soit 2 400,00 € versés</span>
+            <span class="seq-step" data-anim="fade" data-at="5,5.4" data-until="8">Avec une hypothèse fictive de +2 % par an&nbsp;: 2 446,14 €</span>
+            <span class="seq-step seq-step--final" data-anim="fade" data-at="8,8.4">2 400,00 € versés et 46,14 € d’écart calculé à +2 %, de −45,86 € à +92,56 € selon l’hypothèse.</span>
+          </p>
+          <svg class="seq-chart" id="seq-b-svg" viewBox="0 0 640 284" role="img" aria-hidden="true" focusable="false">
+          <text class="seq-axis-label" x="92" y="22">0 mois</text>
+          <text class="seq-axis-label" x="572" y="22" text-anchor="end">24 mois</text>
+          <line class="seq-track" x1="92" y1="36" x2="572" y2="36"/>
+          <rect class="seq-progress" x="92" y="34.5" width="480" height="3" data-anim="grow" data-at="2,5"/>
+          <g class="seq-paid" data-anim="fade" data-at="4.4,5">
+            <line x1="255.6" y1="84" x2="255.6" y2="236"/>
+            <text x="255.6" y="74" text-anchor="middle">2 400,00 € versés</text>
+          </g>
+          <text class="seq-row-label" x="78" y="123" text-anchor="end">−2 %</text>
+          <line class="seq-row" x1="92" y1="118" x2="472" y2="118"/>
+          <g class="seq-marker" data-rate="-2" data-anim="fade" data-at="8,8.8">
+            <circle cx="180.6" cy="118" r="5.5"/>
+            <text class="seq-value" x="636" y="123" text-anchor="end">2 354,14 €</text>
+          </g>
+          <text class="seq-row-label" x="78" y="157" text-anchor="end">0 %</text>
+          <line class="seq-row" x1="92" y1="152" x2="472" y2="152"/>
+          <g class="seq-marker" data-rate="0" data-anim="fade" data-at="8,8.8">
+            <circle cx="255.6" cy="152" r="5.5"/>
+            <text class="seq-value" x="636" y="157" text-anchor="end">2 400,00 €</text>
+          </g>
+          <text class="seq-row-label" x="78" y="191" text-anchor="end">+2 %</text>
+          <line class="seq-row" x1="92" y1="186" x2="472" y2="186"/>
+          <g class="seq-marker" data-rate="2">
+            <circle cx="331.1" cy="186" r="5.5" data-anim="move" data-at="5,7.5" data-dx="-75.5"/>
+            <text class="seq-value" x="636" y="191" text-anchor="end" data-anim="fade" data-at="7.2,7.8">2 446,14 €</text>
+          </g>
+          <text class="seq-row-label" x="78" y="225" text-anchor="end">+4 %</text>
+          <line class="seq-row" x1="92" y1="220" x2="472" y2="220"/>
+          <g class="seq-marker" data-rate="4" data-anim="fade" data-at="8,8.8">
+            <circle cx="407.1" cy="220" r="5.5"/>
+            <text class="seq-value" x="636" y="225" text-anchor="end">2 492,56 €</text>
+          </g>
+          <line class="seq-axis" x1="92" y1="244" x2="472" y2="244"/>
+          <line class="seq-tick" x1="92.0" y1="244" x2="92.0" y2="250"/>
+          <text class="seq-tick-label" x="92.0" y="272" text-anchor="middle">2 300 €</text>
+          <line class="seq-tick" x1="255.6" y1="244" x2="255.6" y2="250"/>
+          <text class="seq-tick-label" x="255.6" y="272" text-anchor="middle">2 400 €</text>
+          <line class="seq-tick" x1="419.3" y1="244" x2="419.3" y2="250"/>
+          <text class="seq-tick-label" x="419.3" y="272" text-anchor="middle">2 500 €</text>
+          </svg>
+          <p class="seq-note">Avant frais et fiscalité, hypothèse fictive non garantie.</p>
+          <p class="seq-desc" id="seq-b-desc">100 € versés chaque mois pendant 2 ans, soit 24 versements et 2 400,00 € versés. Capital calculé au terme selon quatre hypothèses annuelles fictives, avant frais et fiscalité : 2 354,14 € à −2 %, 2 400,00 € à 0 %, 2 446,14 € à +2 %, 2 492,56 € à +4 %. Sur deux ans, les versements expliquent l’essentiel du montant de cet exemple. Cet exemple à court terme ne démontre pas qu’un placement risqué convient à cet horizon.</p>
+          <div class="seq-table-wrap">
+            <table class="seq-table">
+              <caption class="sr-only">100 € chaque mois pendant 2 ans : résultats selon l’hypothèse</caption>
+              <thead><tr><th scope="col">Hypothèse annuelle fictive</th><th scope="col">Total versé</th><th scope="col">Capital calculé au terme</th><th scope="col">Écart avec les versements</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">−2 %</th><td>2 400,00 €</td><td>2 354,14 €</td><td>−45,86 €</td></tr>
+              <tr><th scope="row">0 %</th><td>2 400,00 €</td><td>2 400,00 €</td><td>0,00 €</td></tr>
+              <tr><th scope="row">+2 %</th><td>2 400,00 €</td><td>2 446,14 €</td><td>+46,14 €</td></tr>
+              <tr><th scope="row">+4 %</th><td>2 400,00 €</td><td>2 492,56 €</td><td>+92,56 €</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </figure>
+        <figure class="sequence" data-sequence="c" data-duration="7" data-state="done" aria-labelledby="seq-c-title" aria-describedby="seq-c-desc">
+          <div class="seq-head">
+            <h3 class="seq-title" id="seq-c-title">10 000 € et dix ans d’inflation</h3>
+            <div class="seq-controls">
+              <button type="button" class="seq-button" data-seq-pause aria-controls="seq-c-svg">Pause</button>
+              <button type="button" class="seq-button" data-seq-replay aria-controls="seq-c-svg">Rejouer</button>
+            </div>
+          </div>
+          <p class="seq-steps" aria-hidden="true">
+            <span class="seq-step" data-anim="fade" data-at="0,0.4" data-until="2">10 000 € non rémunérés</span>
+            <span class="seq-step" data-anim="fade" data-at="2,2.4" data-until="4.6">Dix ans d’inflation fictive à 2 % par an</span>
+            <span class="seq-step seq-step--final" data-anim="fade" data-at="4.6,5">Montant affiché&nbsp;: 10 000,00 €. Pouvoir d’achat initial&nbsp;: 8 203,48 €.</span>
+          </p>
+          <svg class="seq-chart" id="seq-c-svg" viewBox="0 0 640 246" role="img" aria-hidden="true" focusable="false">
+          <text class="seq-axis-label" x="0" y="22">Aujourd’hui</text>
+          <text class="seq-axis-label" x="600" y="22" text-anchor="end">Dans 10 ans</text>
+          <line class="seq-track" x1="0" y1="36" x2="600" y2="36"/>
+          <rect class="seq-progress" x="0" y="34.5" width="600" height="3" data-anim="grow" data-at="2,4.6"/>
+          <text class="seq-row-label" x="0" y="80">Montant affiché</text>
+          <rect class="seq-bar seq-bar--nominal" x="0" y="90" width="600" height="22"/>
+          <text class="seq-value" x="0" y="136">10 000,00 €, inchangé</text>
+          <text class="seq-row-label" x="0" y="178">Pouvoir d’achat</text>
+          <rect class="seq-bar seq-bar--real" x="0" y="188" width="492.2" height="22" data-anim="grow" data-at="4.6,6.4"/>
+          <text class="seq-value" x="0" y="234" data-anim="fade" data-at="6,6.6">8 203,48 € en pouvoir d’achat initial</text>
+          </svg>
+          <p class="seq-note">Exemple fictif, inflation future inconnue.</p>
+          <p class="seq-desc" id="seq-c-desc">10 000,00 € non rémunérés pendant dix ans, avec une inflation fictive constante de 2 % par an. Le montant affiché reste 10 000,00 €&nbsp;; sa capacité d’achat équivaut à environ 8 203,48 € d’aujourd’hui. Le taux de 2 % observé en 2024 ne prédit pas l’inflation future, et cet exemple ne décrit pas le Livret A, qui était rémunéré.</p>
+        </figure>
+        </div>
+        <a class="link-arrow" href="sources.html#methode">Lire les hypothèses <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -266,5 +437,6 @@
   </footer>
 
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/sequences.js" defer></script>
 </body>
 </html>
