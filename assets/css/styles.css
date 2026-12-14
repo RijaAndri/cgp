@@ -139,8 +139,7 @@ button {
   padding-block: var(--section-space);
 }
 
-.section--dark,
-.section--forest {
+.section--dark {
   background: var(--forest-deep);
   color: var(--sand);
 }
@@ -1085,9 +1084,7 @@ table {
 }
 
 .seq-track,
-.seq-row,
-.seq-axis,
-.seq-tick {
+.seq-row {
   stroke: var(--line-on-forest);
   stroke-width: 1;
 }
