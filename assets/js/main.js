@@ -77,7 +77,9 @@ function initNavScrollSpy() {
 function initScrollReveal() {
   const reveals = document.querySelectorAll('[data-reveal]');
 
-  if (reveals.length === 0) return;
+  if (reveals.length === 0 || !('IntersectionObserver' in window)) return;
+  // Hidden-until-revealed only once this script runs: if it fails to load, content stays visible.
+  document.documentElement.classList.add('reveal-ready');
 
   const observer = new IntersectionObserver(
     (entries) => {

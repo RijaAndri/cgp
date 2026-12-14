@@ -71,7 +71,7 @@ class SequenceBrowserTests(unittest.TestCase):
         pause.focus()
         page.keyboard.press("Enter")
         self.assertEqual(self.state(page, "a"), "paused")
-        self.assertEqual(pause.inner_text(), "Reprendre")
+        self.assertEqual(pause.locator("[data-seq-label]").inner_text(), "Reprendre")
         page.keyboard.press("Enter")
         self.assertEqual(self.state(page, "a"), "playing")
         page.locator("[data-sequence='a'] [data-seq-replay]").focus()

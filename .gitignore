@@ -5,3 +5,6 @@ docs/
 .venv/
 __pycache__/
 .superpowers/
+.agents/
+.claude/
+skills-lock.json

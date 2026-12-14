@@ -14,7 +14,6 @@
   <link rel="preload" href="assets/fonts/fraunces-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu principal</a>
@@ -190,12 +189,12 @@
         <h2 class="section-title">Le montant, le temps et l’hypothèse.</h2>
         <p class="lead">Des exemples pour comprendre l’effet du temps et des versements. Les chiffres sont fixés à l’avance&nbsp;: ils illustrent un calcul, pas un placement.</p>
         <div class="sequences">
-        <figure class="sequence" data-sequence="a" data-duration="11" data-state="done" aria-labelledby="seq-a-title" aria-describedby="seq-a-desc">
+        <figure class="sequence" data-sequence="a" data-duration="11" data-state="done" aria-labelledby="seq-a-title">
           <div class="seq-head">
             <h3 class="seq-title" id="seq-a-title">50 € chaque mois pendant 10 ans</h3>
             <div class="seq-controls">
-              <button type="button" class="seq-button" data-seq-pause aria-controls="seq-a-svg">Pause</button>
-              <button type="button" class="seq-button" data-seq-replay aria-controls="seq-a-svg">Rejouer</button>
+              <button type="button" class="seq-button" data-seq-pause><span data-seq-label>Pause</span><span class="sr-only"> l’exemple «&nbsp;50 € chaque mois pendant 10 ans&nbsp;»</span></button>
+              <button type="button" class="seq-button" data-seq-replay>Rejouer<span class="sr-only"> l’exemple «&nbsp;50 € chaque mois pendant 10 ans&nbsp;»</span></button>
             </div>
           </div>
           <p class="seq-steps" aria-hidden="true">
@@ -204,7 +203,7 @@
             <span class="seq-step" data-anim="fade" data-at="5,5.4" data-until="8">Avec une hypothèse fictive de +2 % par an&nbsp;: 6 629,84 €</span>
             <span class="seq-step seq-step--final" data-anim="fade" data-at="8,8.4">6 000,00 € versés et 629,84 € d’écart calculé à +2 %, de −562,67 € à +1 334,80 € selon l’hypothèse.</span>
           </p>
-          <svg class="seq-chart" id="seq-a-svg" viewBox="0 0 640 284" role="img" aria-hidden="true" focusable="false">
+          <svg class="seq-chart" id="seq-a-svg" viewBox="0 0 640 284" aria-hidden="true" focusable="false">
           <text class="seq-axis-label" x="92" y="22">0 mois</text>
           <text class="seq-axis-label" x="572" y="22" text-anchor="end">120 mois</text>
           <line class="seq-track" x1="92" y1="36" x2="572" y2="36"/>
@@ -260,12 +259,12 @@
             </table>
           </div>
         </figure>
-        <figure class="sequence" data-sequence="b" data-duration="11" data-state="done" aria-labelledby="seq-b-title" aria-describedby="seq-b-desc">
+        <figure class="sequence" data-sequence="b" data-duration="11" data-state="done" aria-labelledby="seq-b-title">
           <div class="seq-head">
             <h3 class="seq-title" id="seq-b-title">100 € chaque mois pendant 2 ans</h3>
             <div class="seq-controls">
-              <button type="button" class="seq-button" data-seq-pause aria-controls="seq-b-svg">Pause</button>
-              <button type="button" class="seq-button" data-seq-replay aria-controls="seq-b-svg">Rejouer</button>
+              <button type="button" class="seq-button" data-seq-pause><span data-seq-label>Pause</span><span class="sr-only"> l’exemple «&nbsp;100 € chaque mois pendant 2 ans&nbsp;»</span></button>
+              <button type="button" class="seq-button" data-seq-replay>Rejouer<span class="sr-only"> l’exemple «&nbsp;100 € chaque mois pendant 2 ans&nbsp;»</span></button>
             </div>
           </div>
           <p class="seq-steps" aria-hidden="true">
@@ -274,7 +273,7 @@
             <span class="seq-step" data-anim="fade" data-at="5,5.4" data-until="8">Avec une hypothèse fictive de +2 % par an&nbsp;: 2 446,14 €</span>
             <span class="seq-step seq-step--final" data-anim="fade" data-at="8,8.4">2 400,00 € versés et 46,14 € d’écart calculé à +2 %, de −45,86 € à +92,56 € selon l’hypothèse.</span>
           </p>
-          <svg class="seq-chart" id="seq-b-svg" viewBox="0 0 640 284" role="img" aria-hidden="true" focusable="false">
+          <svg class="seq-chart" id="seq-b-svg" viewBox="0 0 640 284" aria-hidden="true" focusable="false">
           <text class="seq-axis-label" x="92" y="22">0 mois</text>
           <text class="seq-axis-label" x="572" y="22" text-anchor="end">24 mois</text>
           <line class="seq-track" x1="92" y1="36" x2="572" y2="36"/>
@@ -330,12 +329,12 @@
             </table>
           </div>
         </figure>
-        <figure class="sequence" data-sequence="c" data-duration="7" data-state="done" aria-labelledby="seq-c-title" aria-describedby="seq-c-desc">
+        <figure class="sequence" data-sequence="c" data-duration="7" data-state="done" aria-labelledby="seq-c-title">
           <div class="seq-head">
             <h3 class="seq-title" id="seq-c-title">10 000 € et dix ans d’inflation</h3>
             <div class="seq-controls">
-              <button type="button" class="seq-button" data-seq-pause aria-controls="seq-c-svg">Pause</button>
-              <button type="button" class="seq-button" data-seq-replay aria-controls="seq-c-svg">Rejouer</button>
+              <button type="button" class="seq-button" data-seq-pause><span data-seq-label>Pause</span><span class="sr-only"> l’exemple «&nbsp;10 000 € et dix ans d’inflation&nbsp;»</span></button>
+              <button type="button" class="seq-button" data-seq-replay>Rejouer<span class="sr-only"> l’exemple «&nbsp;10 000 € et dix ans d’inflation&nbsp;»</span></button>
             </div>
           </div>
           <p class="seq-steps" aria-hidden="true">
@@ -343,7 +342,7 @@
             <span class="seq-step" data-anim="fade" data-at="2,2.4" data-until="4.6">Dix ans d’inflation fictive à 2 % par an</span>
             <span class="seq-step seq-step--final" data-anim="fade" data-at="4.6,5">Montant affiché&nbsp;: 10 000,00 €. Pouvoir d’achat initial&nbsp;: 8 203,48 €.</span>
           </p>
-          <svg class="seq-chart" id="seq-c-svg" viewBox="0 0 640 246" role="img" aria-hidden="true" focusable="false">
+          <svg class="seq-chart" id="seq-c-svg" viewBox="0 0 640 246" aria-hidden="true" focusable="false">
           <text class="seq-axis-label" x="0" y="22">Aujourd’hui</text>
           <text class="seq-axis-label" x="600" y="22" text-anchor="end">Dans 10 ans</text>
           <line class="seq-track" x1="0" y1="36" x2="600" y2="36"/>

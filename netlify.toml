@@ -12,13 +12,13 @@ Permissions-Policy = "geolocation=(), camera=(), microphone=()"
 # Internal folders are never served.
 [[redirects]]
 from = "/docs/*"
-to = "/404"
+to = "/404.html"
 status = 404
 force = true
 
 [[redirects]]
 from = "/tests/*"
-to = "/404"
+to = "/404.html"
 status = 404
 force = true
 
@@ -30,5 +30,10 @@ status = 301
 
 [[redirects]]
 from = "/merci.html"
+to = "/"
+status = 301
+
+[[redirects]]
+from = "/merci"
 to = "/"
 status = 301

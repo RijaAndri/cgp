@@ -82,7 +82,7 @@ class FoundationTests(unittest.TestCase):
     def test_footer_legal_links(self):
         expected = {"sources.html", "informations-professionnelles.html", "confidentialite.html"}
         for page in existing_pages():
-            self.assertEqual(set(scope(page, "ul", "footer-legal").hrefs), expected, page)
+            self.assertEqual({h.lstrip("/") for h in scope(page, "ul", "footer-legal").hrefs}, expected, page)
 
     def test_fonts_preloaded(self):
         for page in existing_pages():

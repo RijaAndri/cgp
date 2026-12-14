@@ -53,6 +53,12 @@ class DocumentaryPageTests(unittest.TestCase):
             self.assertRegex(block.group(0), r'to\s*=\s*"' + re.escape(dst) + '"')
             self.assertRegex(block.group(0), r"status\s*=\s*301")
 
+    def test_404_links_are_absolute(self):
+        for attrs in tags("404.html", "a"):
+            href = attrs.get("href", "")
+            if href and not re.match(r"^(https?:|mailto:|tel:|#)", href):
+                self.assertTrue(href.startswith("/"), href)
+
     def test_internal_links_resolve(self):
         for page in PAGES:
             for attrs in tags(page, "a"):
@@ -60,7 +66,7 @@ class DocumentaryPageTests(unittest.TestCase):
                 if not href or re.match(r"^(https?:|mailto:|tel:)", href):
                     continue
                 parts = urlsplit(href)
-                target = parts.path or page
+                target = parts.path.lstrip("/") or page
                 self.assertTrue((ROOT / target).exists(), f"{page}: {href}")
                 if parts.fragment:
                     self.assertIn(parts.fragment, ids(target), f"{page}: {href}")

@@ -762,7 +762,7 @@ table {
   gap: 0.5rem;
 }
 
-.js .seq-controls {
+.sequences-ready .seq-controls {
   display: flex;
 }
 
@@ -958,15 +958,22 @@ table {
   }
 }
 
+@media (max-width: 900px) {
+  .seq-chart text,
+  .seq-chart .seq-value {
+    font-size: 15px;
+  }
+}
+
 @media (max-width: 640px) {
   .seq-chart text,
   .seq-chart .seq-value {
-    font-size: 21px;
+    font-size: 26px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .seq-controls {
+  .sequences-ready .seq-controls {
     display: none;
   }
 }
@@ -1102,12 +1109,12 @@ table {
 
 /* --- Apparition discrète ------------------------------------------------- */
 
-.js [data-reveal] {
+.reveal-ready [data-reveal] {
   opacity: 0;
   transition: opacity 0.4s ease;
 }
 
-.js [data-reveal].is-visible {
+.reveal-ready [data-reveal].is-visible {
   opacity: 1;
 }
 
@@ -1116,7 +1123,7 @@ table {
     scroll-behavior: auto;
   }
 
-  .js [data-reveal] {
+  .reveal-ready [data-reveal] {
     opacity: 1;
     transition: none;
   }

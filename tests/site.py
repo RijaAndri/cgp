@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "sources.html", "informations-professionnelles.html", "confidentialite.html"]
+PAGES = ["index.html", "sources.html", "informations-professionnelles.html", "confidentialite.html", "404.html"]
 _EXCLUDED_DIRS = {"docs", "tests", ".git", ".venv", ".claude", ".agents", ".superpowers", "__pycache__"}
 
 

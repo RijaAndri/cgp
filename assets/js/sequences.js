@@ -16,8 +16,8 @@
 
   window.Sequences = { play: noop, pause: noop, replay: noop };
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion || figures.length === 0 || !('animate' in Element.prototype)) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches || figures.length === 0 || !('animate' in Element.prototype)) return;
 
   const clamp01 = (value) => Math.min(1, Math.max(0, value));
 
@@ -62,7 +62,7 @@
   function setState(seq, state) {
     seq.state = state;
     seq.figure.dataset.state = state;
-    seq.pauseButton.textContent = state === 'paused' ? 'Reprendre' : 'Pause';
+    seq.pauseLabel.textContent = state === 'paused' ? 'Reprendre' : 'Pause';
     seq.pauseButton.setAttribute('aria-disabled', String(state !== 'playing' && state !== 'paused'));
   }
 
@@ -130,6 +130,7 @@
       id: figure.dataset.sequence,
       figure,
       pauseButton: figure.querySelector('[data-seq-pause]'),
+      pauseLabel: figure.querySelector('[data-seq-pause] [data-seq-label]'),
       animations: [],
       run: 0,
       state: 'idle',
@@ -157,5 +158,16 @@
   );
   figures.forEach((figure) => observer.observe(figure.querySelector('.seq-chart')));
 
+  // Switching to reduced motion mid-visit: show every example in its final state, stop autoplay.
+  reducedMotion.addEventListener('change', (event) => {
+    if (!event.matches) return;
+    observer.disconnect();
+    sequences.forEach((seq) => {
+      stop(seq);
+      setState(seq, 'done');
+    });
+  });
+
+  document.documentElement.classList.add('sequences-ready');
   window.Sequences = { play, pause, replay };
 })();
