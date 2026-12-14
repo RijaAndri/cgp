@@ -64,11 +64,35 @@ class IndexContentTests(unittest.TestCase):
         hero = section("accueil")
         self.assertEqual(text(re.search(r"<h1[^>]*>.*?</h1>", hero, re.S).group(0), raw=True),
                          "Comprendre avant de décider.")
-        self.assertEqual(len(links(hero)), 1)
-        self.assertIn("Découvrir mon approche", text(links(hero)[0], raw=True))
+        anchors = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', hero, re.S)
+        self.assertEqual(len(anchors), 2)
+        self.assertEqual(anchors[0][0], "#approche")
+        self.assertIn("Découvrir mon approche", text(anchors[0][1], raw=True))
+        self.assertEqual(anchors[1][0], "#reperes")
+        self.assertIn("Voir le détail", text(anchors[1][1], raw=True))
+        lead = re.search(r'<p class="lead">(.*?)</p>', hero, re.S).group(1)
+        self.assertEqual(text(lead, raw=True), "Rendre les sujets patrimoniaux compréhensibles, "
+                         "expliquer chaque choix et le replacer dans vos projets de vie.")
+        t = text(hero, raw=True)
+        for value in ("432,0", "1 985,8", "+2,0 %", "Données 2024"):
+            self.assertIn(value, t)
         img = re.search(r'<img[^>]*src="[^"]*rija-andria\.jpg"[^>]*>', hero)
         self.assertIsNotNone(img)
         self.assertRegex(img.group(0), r'alt="[^"]+"')
+
+    def test_section_order(self):
+        ids = re.findall(r'<section id="([^"]+)"', read("index.html"))
+        self.assertEqual(ids, ["accueil", "approche", "reperes", "exemples", "notions", "methode", "parcours"])
+
+    def test_nav_order(self):
+        nav = re.search(r"<nav[^>]*data-nav.*?</nav>", read("index.html"), re.S).group(0)
+        self.assertEqual(re.findall(r'href="#(\w+)"', nav),
+                         ["approche", "reperes", "exemples", "methode", "parcours"])
+
+    def test_no_scroll_reveal(self):
+        self.assertNotIn("data-reveal", read("index.html"))
+        self.assertNotIn("reveal-ready", read("assets/js/main.js"))
+        self.assertNotIn("reveal-ready", read("assets/css/styles.css"))
 
     def test_reperes_values(self):
         html = section("reperes")

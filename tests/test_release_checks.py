@@ -60,5 +60,48 @@ class ReleaseChecks(unittest.TestCase):
             browser.close()
 
 
+    @unittest.skipIf(sync_playwright is None, "Playwright not installed (use .venv/bin/python)")
+    def test_brass_text_only_on_dark(self):
+        script = """() => {
+          const parse = (c) => (c.match(/[\\d.]+/g) || []).map(Number);
+          const bad = [];
+          for (const el of document.querySelectorAll('body *')) {
+            const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+            if (!own || !el.getClientRects().length) continue;
+            if (getComputedStyle(el).color !== 'rgb(201, 161, 94)') continue;
+            let node = el, bg = null;
+            while (node) {
+              const c = parse(getComputedStyle(node).backgroundColor);
+              if (c.length >= 3 && (c.length === 3 || c[3] >= 0.5)) { bg = c.slice(0, 3).join(','); break; }
+              node = node.parentElement;
+            }
+            if (bg !== '15,42,35' && bg !== '31,65,54') bad.push(el.className + ' on ' + bg);
+          }
+          return bad;
+        }"""
+        with serve() as base, sync_playwright() as p:
+            browser = p.chromium.launch()
+            for width in (1440, 375):
+                page = browser.new_page(viewport={"width": width, "height": 900})
+                for name in PAGES:
+                    page.goto(f"{base}/{name}", wait_until="networkidle")
+                    self.assertEqual(page.evaluate(script), [], f"{name} @{width}")
+                page.close()
+            browser.close()
+
+    @unittest.skipIf(sync_playwright is None, "Playwright not installed (use .venv/bin/python)")
+    def test_hero_not_clipped_landscape(self):
+        with serve() as base, sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={"width": 740, "height": 360})
+            page.goto(f"{base}/index.html", wait_until="networkidle")
+            hero = page.evaluate("(() => { const h = document.querySelector('.hero');"
+                                 " return [h.scrollHeight, h.clientHeight]; })()")
+            self.assertLessEqual(hero[0], hero[1] + 1)
+            link = page.locator(".hero a[href='#reperes']")
+            self.assertTrue(link.count() == 1 and link.is_visible())
+            browser.close()
+
+
 if __name__ == "__main__":
     unittest.main()

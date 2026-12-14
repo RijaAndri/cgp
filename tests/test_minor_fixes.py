@@ -80,13 +80,6 @@ class BrowserMinorTests(unittest.TestCase):
         page.wait_for_timeout(300)
         return page
 
-    def test_figures_visible_without_main_js(self):
-        page = self.page(block="main.js")
-        page.locator("#reperes").scroll_into_view_if_needed()
-        page.wait_for_timeout(700)
-        opacity = page.locator(".repere").first.evaluate("e => getComputedStyle(e).opacity")
-        self.assertEqual(opacity, "1")
-
     def test_controls_hidden_without_sequences_js(self):
         page = self.page(block="sequences.js")
         self.assertFalse(page.locator("[data-sequence='a'] .seq-controls").is_visible())

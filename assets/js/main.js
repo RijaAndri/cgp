@@ -74,30 +74,6 @@ function initNavScrollSpy() {
   });
 }
 
-function initScrollReveal() {
-  const reveals = document.querySelectorAll('[data-reveal]');
-
-  if (reveals.length === 0 || !('IntersectionObserver' in window)) return;
-  // Hidden-until-revealed only once this script runs: if it fails to load, content stays visible.
-  document.documentElement.classList.add('reveal-ready');
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { rootMargin: '0px 0px -10% 0px' }
-  );
-
-  reveals.forEach((el) => {
-    observer.observe(el);
-  });
-}
-
 function initFooterYear() {
   document.querySelectorAll('[data-year]').forEach((el) => {
     el.textContent = new Date().getFullYear();
@@ -107,5 +83,4 @@ function initFooterYear() {
 initHeaderScroll();
 initMobileMenu();
 initNavScrollSpy();
-initScrollReveal();
 initFooterYear();
