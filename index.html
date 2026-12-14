@@ -109,8 +109,13 @@
       <div class="wrap">
         <h2 class="section-title">Le montant, le temps et l’hypothèse.</h2>
         <p class="lead">Des exemples pour comprendre l’effet du temps et des versements. Les chiffres sont fixés à l’avance&nbsp;: ils illustrent un calcul, pas un placement.</p>
+        <div class="seq-tabs" role="tablist" aria-label="Exemples" hidden>
+          <button type="button" role="tab" id="tab-a" aria-controls="seq-panel-a" aria-selected="true">50&nbsp;€ par mois, 10&nbsp;ans</button>
+          <button type="button" role="tab" id="tab-b" aria-controls="seq-panel-b" aria-selected="false">100&nbsp;€ par mois, 2&nbsp;ans</button>
+          <button type="button" role="tab" id="tab-c" aria-controls="seq-panel-c" aria-selected="false">10&nbsp;000&nbsp;€ et l’inflation</button>
+        </div>
         <div class="sequences">
-        <figure class="sequence" data-sequence="a" data-duration="11" data-state="done" aria-labelledby="seq-a-title">
+        <figure class="sequence" id="seq-panel-a" data-sequence="a" data-duration="11" data-state="done" aria-labelledby="seq-a-title">
           <div class="seq-head">
             <h3 class="seq-title" id="seq-a-title">50 € chaque mois pendant 10 ans</h3>
             <div class="seq-controls">
@@ -135,7 +140,7 @@
           </g>
           <text class="seq-row-label" x="78" y="117" text-anchor="end">−2 %</text>
           <line class="seq-row" x1="92" y1="112" x2="450" y2="112"/>
-          <rect class="seq-bar seq-bar--down" data-rate="-2" x="194.1" y="105" width="75.9" height="14" rx="7" data-anim="grow" data-at="8,8.8"/>
+          <rect class="seq-bar seq-bar--down" data-rate="-2" x="194.1" y="105" width="75.9" height="14" rx="7.0" data-anim="grow" data-at="8,8.8"/>
           <g class="seq-figures" data-anim="fade" data-at="8,8.8">
             <text class="seq-value" x="636" y="113" text-anchor="end">5 437,33 €</text>
             <text class="seq-gap" x="636" y="129" text-anchor="end">−562,67 €</text>
@@ -149,14 +154,14 @@
           </g>
           <text class="seq-row-label" x="78" y="193" text-anchor="end">+2 %</text>
           <line class="seq-row" x1="92" y1="188" x2="450" y2="188"/>
-          <rect class="seq-bar seq-bar--up" data-rate="2" x="270.0" y="181" width="84.9" height="14" rx="7" data-anim="grow" data-at="5,7.5"/>
+          <rect class="seq-bar seq-bar--up" data-rate="2" x="270.0" y="181" width="84.9" height="14" rx="7.0" data-anim="grow" data-at="5,7.5"/>
           <g class="seq-figures" data-anim="fade" data-at="7.2,7.8">
             <text class="seq-value" x="636" y="189" text-anchor="end">6 629,84 €</text>
             <text class="seq-gap" x="636" y="205" text-anchor="end">+629,84 €</text>
           </g>
           <text class="seq-row-label" x="78" y="231" text-anchor="end">+4 %</text>
           <line class="seq-row" x1="92" y1="226" x2="450" y2="226"/>
-          <rect class="seq-bar seq-bar--up" data-rate="4" x="270.0" y="219" width="180.0" height="14" rx="7" data-anim="grow" data-at="8,8.8"/>
+          <rect class="seq-bar seq-bar--up" data-rate="4" x="270.0" y="219" width="180.0" height="14" rx="7.0" data-anim="grow" data-at="8,8.8"/>
           <g class="seq-figures" data-anim="fade" data-at="8,8.8">
             <text class="seq-value" x="636" y="227" text-anchor="end">7 334,80 €</text>
             <text class="seq-gap" x="636" y="243" text-anchor="end">+1 334,80 €</text>
@@ -177,7 +182,7 @@
             </table>
           </div>
         </figure>
-        <figure class="sequence" data-sequence="b" data-duration="11" data-state="done" aria-labelledby="seq-b-title">
+        <figure class="sequence" id="seq-panel-b" data-sequence="b" data-duration="11" data-state="done" aria-labelledby="seq-b-title">
           <div class="seq-head">
             <h3 class="seq-title" id="seq-b-title">100 € chaque mois pendant 2 ans</h3>
             <div class="seq-controls">
@@ -202,7 +207,7 @@
           </g>
           <text class="seq-row-label" x="78" y="117" text-anchor="end">−2 %</text>
           <line class="seq-row" x1="92" y1="112" x2="450" y2="112"/>
-          <rect class="seq-bar seq-bar--down" data-rate="-2" x="263.8" y="105" width="6.2" height="14" rx="7" data-anim="grow" data-at="8,8.8"/>
+          <rect class="seq-bar seq-bar--down" data-rate="-2" x="263.8" y="105" width="6.2" height="14" rx="3.1" data-anim="grow" data-at="8,8.8"/>
           <g class="seq-figures" data-anim="fade" data-at="8,8.8">
             <text class="seq-value" x="636" y="113" text-anchor="end">2 354,14 €</text>
             <text class="seq-gap" x="636" y="129" text-anchor="end">−45,86 €</text>
@@ -216,14 +221,14 @@
           </g>
           <text class="seq-row-label" x="78" y="193" text-anchor="end">+2 %</text>
           <line class="seq-row" x1="92" y1="188" x2="450" y2="188"/>
-          <rect class="seq-bar seq-bar--up" data-rate="2" x="270.0" y="181" width="6.2" height="14" rx="7" data-anim="grow" data-at="5,7.5"/>
+          <rect class="seq-bar seq-bar--up" data-rate="2" x="270.0" y="181" width="6.2" height="14" rx="3.1" data-anim="grow" data-at="5,7.5"/>
           <g class="seq-figures" data-anim="fade" data-at="7.2,7.8">
             <text class="seq-value" x="636" y="189" text-anchor="end">2 446,14 €</text>
             <text class="seq-gap" x="636" y="205" text-anchor="end">+46,14 €</text>
           </g>
           <text class="seq-row-label" x="78" y="231" text-anchor="end">+4 %</text>
           <line class="seq-row" x1="92" y1="226" x2="450" y2="226"/>
-          <rect class="seq-bar seq-bar--up" data-rate="4" x="270.0" y="219" width="12.5" height="14" rx="7" data-anim="grow" data-at="8,8.8"/>
+          <rect class="seq-bar seq-bar--up" data-rate="4" x="270.0" y="219" width="12.5" height="14" rx="6.2" data-anim="grow" data-at="8,8.8"/>
           <g class="seq-figures" data-anim="fade" data-at="8,8.8">
             <text class="seq-value" x="636" y="227" text-anchor="end">2 492,56 €</text>
             <text class="seq-gap" x="636" y="243" text-anchor="end">+92,56 €</text>
@@ -244,7 +249,7 @@
             </table>
           </div>
         </figure>
-        <figure class="sequence" data-sequence="c" data-duration="7" data-state="done" aria-labelledby="seq-c-title">
+        <figure class="sequence" id="seq-panel-c" data-sequence="c" data-duration="7" data-state="done" aria-labelledby="seq-c-title">
           <div class="seq-head">
             <h3 class="seq-title" id="seq-c-title">10 000 € et dix ans d’inflation</h3>
             <div class="seq-controls">
@@ -443,5 +448,6 @@
 
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/sequences.js" defer></script>
+  <script src="assets/js/example-tabs.js" defer></script>
 </body>
 </html>
