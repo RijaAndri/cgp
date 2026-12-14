@@ -31,6 +31,17 @@ def figure(seq_id):
     return m.group(0)
 
 
+HALF, MAX_GAP, CENTER = 180, 1334.80, 270
+GAPS = {"a": {-2: -562.67, 0: 0.0, 2: 629.84, 4: 1334.80},
+        "b": {-2: -45.86, 0: 0.0, 2: 46.14, 4: 92.56}}
+
+
+def bar(seq_id, rate):
+    m = re.search(r'<rect\b[^>]*data-rate="' + str(rate) + r'"[^>]*>', figure(seq_id))
+    assert m, f"bar {seq_id} {rate} missing"
+    return dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(0)))
+
+
 def exemples():
     html = read("index.html")
     return re.search(r'<section id="exemples".*?</section>', html, re.S).group(0)
@@ -60,7 +71,7 @@ class SequenceContentTests(unittest.TestCase):
         for seq, (_, _, values) in EXPECTED.items():
             fig = figure(seq)
             self.assertRegex(fig, r'data-state="done"')
-            markers = re.findall(r'<g class="seq-marker" data-rate="(-?\d)".*?</g>', fig, re.S)
+            markers = re.findall(r'<rect class="seq-bar[^"]*" data-rate="(-?\d)"', fig)
             self.assertEqual(sorted(int(r) for r in markers), sorted(RATES), seq)
             svg = re.search(r"<svg.*?</svg>", fig, re.S).group(0)
             svg_text = text(svg, raw=True)
@@ -83,8 +94,33 @@ class SequenceContentTests(unittest.TestCase):
 
     def test_c_not_next_to_livret(self):
         self.assertIn('data-sequence="c"', exemples())
+        ids = re.findall(r'<section id="([^"]+)"', read("index.html"))
+        self.assertNotEqual(ids[ids.index("exemples") + 1], "reperes")
         reperes = re.search(r'<section id="reperes".*?</section>', read("index.html"), re.S).group(0)
         self.assertNotIn("data-sequence", reperes)
+
+    def test_bars_share_one_scale(self):
+        for seq, gaps in GAPS.items():
+            for rate, gap in gaps.items():
+                rect = bar(seq, rate)
+                if gap == 0:
+                    self.assertIn("seq-bar--zero", rect["class"])
+                    continue
+                width = abs(gap) / MAX_GAP * HALF
+                self.assertAlmostEqual(float(rect["width"]), width, delta=0.15, msg=f"{seq} {rate}")
+                if gap > 0:
+                    self.assertIn("seq-bar--up", rect["class"])
+                    self.assertAlmostEqual(float(rect["x"]), CENTER, delta=0.05)
+                else:
+                    self.assertIn("seq-bar--down", rect["class"])
+                    self.assertAlmostEqual(float(rect["x"]) + width, CENTER, delta=0.15)
+
+    def test_paid_line_at_center(self):
+        for seq in GAPS:
+            line = re.search(r'<g class="seq-paid"[^>]*>\s*<line ([^>]*)/>', figure(seq)).group(1)
+            attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', line))
+            self.assertEqual(float(attrs["x1"]), CENTER)
+            self.assertEqual(float(attrs["x2"]), CENTER)
 
     def test_hypotheses_link(self):
         self.assertIn('href="sources.html#methode"', exemples())

@@ -86,7 +86,7 @@ class SequenceBrowserTests(unittest.TestCase):
         self.assertEqual(self.state(page, "a"), "done")
         self.assertEqual(page.evaluate(
             "document.querySelector(\"[data-sequence='a']\").getAnimations({subtree: true}).length"), 0)
-        opacity = page.locator("[data-sequence='a'] .seq-marker[data-rate='-2']").evaluate(
+        opacity = page.locator("[data-sequence='a'] .seq-bar[data-rate='-2'] + .seq-figures").evaluate(
             "e => getComputedStyle(e).opacity")
         self.assertEqual(opacity, "1")
 

@@ -229,7 +229,7 @@ button {
 
 table {
   border-collapse: collapse;
-  font-variant-numeric: tabular-nums lining-nums;
+  font-variant-numeric: lining-nums;
 }
 
 /* --- Header -------------------------------------------------------------- */
@@ -945,15 +945,16 @@ table {
 .sequences {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(4rem, 8vw, 6rem);
-  margin-block: clamp(3rem, 6vw, 5rem);
+  gap: 1.5rem;
+  margin-block: clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .sequence {
   min-width: 0;
-  padding-top: 2rem;
-  border-top: 1px solid var(--line-on-forest);
-  max-width: 52rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--line-on-forest);
+  border-radius: var(--radius-l);
+  background: rgba(237, 230, 214, 0.05);
 }
 
 .seq-head {
@@ -965,8 +966,9 @@ table {
 }
 
 .seq-title {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 300;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  color: var(--sand);
 }
 
 .seq-controls {
@@ -981,10 +983,10 @@ table {
 .seq-button {
   font-size: 0.875rem;
   font-weight: 600;
-  padding: 0.4rem 0.9rem;
+  padding: 0.5rem 1rem;
   border: 1px solid var(--line-on-forest);
-  border-radius: 2px;
-  color: var(--paper);
+  border-radius: 999px;
+  color: var(--sand);
   transition: border-color 0.2s ease;
 }
 
@@ -1029,11 +1031,11 @@ table {
 .seq-chart text {
   fill: var(--sand);
   font-size: 12px;
-  font-variant-numeric: tabular-nums lining-nums;
+  font-variant-numeric: lining-nums;
 }
 
 .seq-chart .seq-value {
-  fill: var(--paper);
+  fill: var(--sand);
   font-size: 13px;
   font-weight: 600;
 }
@@ -1057,20 +1059,33 @@ table {
 }
 
 .seq-paid line {
-  stroke: var(--paper);
+  stroke: var(--sand-soft);
   stroke-width: 1;
   stroke-dasharray: 3 4;
 }
 
 .seq-paid text {
-  fill: var(--paper);
+  fill: var(--sand);
   font-weight: 600;
 }
 
-.seq-marker circle {
+.seq-bar.seq-bar--up {
   fill: var(--brass);
-  stroke: var(--forest);
-  stroke-width: 2;
+  transform-origin: left center;
+}
+
+.seq-bar.seq-bar--down {
+  fill: var(--loss);
+  transform-origin: right center;
+}
+
+.seq-bar--zero {
+  fill: var(--sand);
+}
+
+.seq-chart .seq-gap {
+  fill: var(--sand-soft);
+  font-size: 11px;
 }
 
 .seq-bar {
@@ -1180,7 +1195,19 @@ table {
 @media (max-width: 640px) {
   .seq-chart text,
   .seq-chart .seq-value {
-    font-size: 26px;
+    font-size: 29px;
+  }
+
+  .sequence {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .exemples {
+    padding-inline: 0.5rem;
+  }
+
+  .seq-chart .seq-gap {
+    display: none;
   }
 }
 
