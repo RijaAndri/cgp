@@ -21,3 +21,14 @@ from = "/tests/*"
 to = "/404"
 status = 404
 force = true
+
+# Former pages.
+[[redirects]]
+from = "/mentions-legales.html"
+to = "/informations-professionnelles.html"
+status = 301
+
+[[redirects]]
+from = "/merci.html"
+to = "/"
+status = 301
