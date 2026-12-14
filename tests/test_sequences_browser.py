@@ -56,7 +56,7 @@ class SequenceBrowserTests(unittest.TestCase):
         page = self.open()
         page.evaluate("Sequences.play('a')")
         page.evaluate("Sequences.play('b')")
-        self.assertEqual(self.state(page, "a"), "paused")
+        self.assertEqual(self.state(page, "a"), "done")
         self.assertEqual(self.state(page, "b"), "playing")
         for _ in range(30):
             playing = page.evaluate(
@@ -77,6 +77,41 @@ class SequenceBrowserTests(unittest.TestCase):
         page.locator("[data-sequence='a'] [data-seq-replay]").focus()
         page.keyboard.press("Enter")
         self.assertEqual(self.state(page, "a"), "playing")
+
+    def test_interrupted_sequence_shows_final_state(self):
+        page = self.open()
+        page.evaluate("Sequences.play('a')")
+        page.wait_for_timeout(3000)
+        page.evaluate("Sequences.play('b')")
+        self.assertEqual(self.state(page, "a"), "done")
+        self.assertEqual(page.evaluate(
+            "document.querySelector(\"[data-sequence='a']\").getAnimations({subtree: true}).length"), 0)
+        opacity = page.locator("[data-sequence='a'] .seq-marker[data-rate='-2']").evaluate(
+            "e => getComputedStyle(e).opacity")
+        self.assertEqual(opacity, "1")
+
+    def test_focus_kept_when_sequence_ends(self):
+        page = self.open()
+        page.evaluate("Sequences.play('a')")
+        pause = page.locator("[data-sequence='a'] [data-seq-pause]")
+        pause.focus()
+        page.evaluate("document.querySelector(\"[data-sequence='a']\").getAnimations({subtree: true})"
+                      ".forEach(a => a.finish())")
+        page.wait_for_function("() => document.querySelector(\"[data-sequence='a']\").dataset.state === 'done'")
+        self.assertTrue(pause.evaluate("e => e === document.activeElement"))
+        self.assertEqual(pause.get_attribute("aria-disabled"), "true")
+        page.keyboard.press("Enter")
+        self.assertEqual(self.state(page, "a"), "done")
+
+    def test_table_fits_on_phone(self):
+        ctx = self.browser.new_context(viewport={"width": 375, "height": 812})
+        self.addCleanup(ctx.close)
+        page = ctx.new_page()
+        page.goto(f"{self.base}/index.html", wait_until="networkidle")
+        overflow = page.evaluate(
+            "[...document.querySelectorAll('.seq-table th, .seq-table td')]"
+            ".filter(c => c.getBoundingClientRect().right > 375 || c.getBoundingClientRect().left < 0).length")
+        self.assertEqual(overflow, 0)
 
     def test_reduced_motion_shows_final(self):
         page = self.open(reduced_motion="reduce")

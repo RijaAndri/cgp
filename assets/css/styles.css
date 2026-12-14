@@ -780,6 +780,11 @@ table {
   border-color: var(--sand);
 }
 
+.seq-button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .seq-button:focus-visible {
   outline-color: var(--brass);
 }
@@ -917,6 +922,40 @@ table {
 .seq-table tbody th {
   font-weight: 600;
   color: var(--paper);
+}
+
+@media (max-width: 560px) {
+  .seq-table {
+    min-width: 0;
+  }
+
+  .seq-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .seq-table tr {
+    display: block;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--line-on-forest);
+  }
+
+  .seq-table th,
+  .seq-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0;
+    border-bottom: 0;
+  }
+
+  .seq-table td::before {
+    content: attr(data-label);
+    text-align: left;
+  }
 }
 
 @media (max-width: 640px) {

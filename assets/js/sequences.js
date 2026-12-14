@@ -63,7 +63,7 @@
     seq.state = state;
     seq.figure.dataset.state = state;
     seq.pauseButton.textContent = state === 'paused' ? 'Reprendre' : 'Pause';
-    seq.pauseButton.disabled = state !== 'playing' && state !== 'paused';
+    seq.pauseButton.setAttribute('aria-disabled', String(state !== 'playing' && state !== 'paused'));
   }
 
   function stop(seq) {
@@ -88,16 +88,20 @@
       .catch(noop);
   }
 
-  function pauseOthers(current) {
+  // A sequence interrupted by another one ends in its final state rather than staying half-drawn.
+  function finishOthers(current) {
     sequences.forEach((seq) => {
-      if (seq !== current && seq.state === 'playing') pause(seq.id);
+      if (seq !== current && (seq.state === 'playing' || seq.state === 'paused')) {
+        stop(seq);
+        setState(seq, 'done');
+      }
     });
   }
 
   function play(id) {
     const seq = sequences.get(id);
     if (!seq || seq.state === 'playing') return;
-    pauseOthers(seq);
+    finishOthers(seq);
     if (seq.state === 'paused') {
       seq.animations.forEach((animation) => animation.play());
     } else {
@@ -116,7 +120,7 @@
   function replay(id) {
     const seq = sequences.get(id);
     if (!seq) return;
-    pauseOthers(seq);
+    finishOthers(seq);
     start(seq);
     setState(seq, 'playing');
   }
@@ -135,7 +139,7 @@
 
     seq.pauseButton.addEventListener('click', () => {
       if (seq.state === 'paused') play(seq.id);
-      else pause(seq.id);
+      else if (seq.state === 'playing') pause(seq.id);
     });
     figure.querySelector('[data-seq-replay]').addEventListener('click', () => replay(seq.id));
   });
